@@ -1,40 +1,17 @@
-# ─── Dataset ขนาดใหญ่ (35MB+) ───────────────────────────
+# ─── Dataset ขนาดใหญ่ ────────────────────────────────────
 scripts/raw_db.json
 
-# ─── ไฟล์ config ที่มีรหัสผ่าน ───────────────────────────
-# (ถ้าในอนาคตคุณแยก config ออกมาเป็น .env)
-.env
-.env.local
-.env.production
-
-# ─── IDE / Editor ─────────────────────────────────────────
+# ─── IDE / Editor ────────────────────────────────────────
 .idea/
 .vscode/
-*.sublime-project
-*.sublime-workspace
 
-# ─── Python cache ─────────────────────────────────────────
+# ─── Python cache ────────────────────────────────────────
 __pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-scripts/__pycache__/
+*.pyc
 
-# ─── OS files ─────────────────────────────────────────────
-.DS_Store
-.DS_Store?
+# ─── OS files ────────────────────────────────────────────
 Thumbs.db
 desktop.ini
 
-# ─── Log files ────────────────────────────────────────────
+# ─── Log files ───────────────────────────────────────────
 *.log
-error_log
-
-# ─── Dependency folders (ถ้าใช้ Composer หรือ npm ในอนาคต)
-vendor/
-node_modules/
-
-# ─── Temp files ───────────────────────────────────────────
-*.tmp
-*.swp
-*.bak

@@ -59,6 +59,10 @@ C:\xampp\htdocs\user-registration-system\
 
 #### วิธีที่ 1: ใช้ Python Script (แนะนำ — ดาวน์โหลดและ import อัตโนมัติ)
 
+> **หมายเหตุ:** ไฟล์ `scripts/raw_db.json` ไม่ได้อยู่ใน repository
+> เพราะมีขนาดใหญ่ กรุณารัน `python scripts/import_thailand_data.py`
+> เพื่อดาวน์โหลดและ import ข้อมูลอัตโนมัติ
+
 ```bash
 # ติดตั้ง dependencies
 pip install mysql-connector-python requests
