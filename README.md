@@ -3,6 +3,8 @@
 ระบบ Fullstack CRUD สำหรับจัดการข้อมูลผู้ใช้งาน พัฒนาด้วย PHP + MySQL + JavaScript  
 รองรับ Dependent Dropdown ที่อยู่ไทย (จังหวัด → อำเภอ → ตำบล → รหัสไปรษณีย์) จากข้อมูลจริง
 
+🌐 **Live Demo:** http://akarawit-reg-crud.atwebpages.com/
+
 ---
 
 ## 🗂️ โครงสร้างโปรเจกต์
@@ -10,8 +12,11 @@
 ```
 user-registration-system/
 │
+├── .env                    ← ค่า config ตามสภาพแวดล้อม (ไม่ commit)
+├── .env.example            ← Template สำหรับสร้าง .env
+│
 ├── config/
-│   ├── database.php        ← ตั้งค่าเชื่อมต่อ MySQL (PDO Singleton)
+│   ├── database.php        ← ตั้งค่าเชื่อมต่อ MySQL (PDO Singleton + .env)
 │   └── app.php             ← ค่าตั้งค่าทั่วไป (APP_NAME, pagination ฯลฯ)
 │
 ├── repository/
@@ -40,7 +45,7 @@ user-registration-system/
 
 ---
 
-## ⚡ ขั้นตอนการติดตั้ง
+## ⚡ ขั้นตอนการติดตั้ง (Local — XAMPP)
 
 ### 1. ติดตั้ง XAMPP
 
@@ -55,7 +60,26 @@ C:\xampp\htdocs\user-registration-system\
 
 > บน macOS: `/Applications/XAMPP/htdocs/user-registration-system/`
 
-### 3. ดาวน์โหลด Dataset ที่อยู่ไทย
+### 3. ตั้งค่า Environment
+
+คัดลอก `.env.example` แล้วเปลี่ยนชื่อเป็น `.env`:
+
+```bash
+cp .env.example .env
+```
+
+แก้ไขค่าใน `.env` สำหรับ Local:
+
+```env
+APP_ENV=local
+APP_URL=http://localhost/user-registration-system
+DB_HOST=localhost
+DB_USER=root
+DB_PASS=
+DB_NAME=user_registration
+```
+
+### 4. ดาวน์โหลด Dataset ที่อยู่ไทย
 
 #### วิธีที่ 1: ใช้ Python Script (แนะนำ — ดาวน์โหลดและ import อัตโนมัติ)
 
@@ -75,53 +99,130 @@ python import_thailand_data.py
 #### วิธีที่ 2: ดาวน์โหลดด้วยตนเอง
 
 1. ไปที่ GitHub: https://github.com/earthchie/jquery.Thailand.js
-2. ดาวน์โหลดไฟล์:  
-   `jquery.Thailand.js/database/raw_database/raw_db.json`
+2. ดาวน์โหลดไฟล์: `jquery.Thailand.js/database/raw_database/raw_db.json`
 3. วางไฟล์ไว้ที่ `scripts/raw_db.json`
 4. รัน: `python scripts/import_thailand_data.py`
 
-#### วิธีที่ 3: Import SQL โดยตรง (ถ้ามีไฟล์ SQL สำเร็จรูป)
-
-บาง repository มี `.sql` สำเร็จรูปให้ดาวน์โหลด เช่น:  
-https://github.com/kongvut/thai-province-data
+#### วิธีที่ 3: Import SQL โดยตรง
 
 ```bash
-# Import ผ่าน MySQL CLI
 mysql -u root -p user_registration < thai_provinces.sql
 ```
 
-### 4. สร้างฐานข้อมูล (ถ้ายังไม่ได้ทำ)
+### 5. สร้างฐานข้อมูล (ถ้า Python Script ไม่ได้ทำให้)
 
-#### วิธี A: Python Script (ทำให้อัตโนมัติ)
-สคริปต์ `import_thailand_data.py` จะสร้าง DB และตารางให้เองทั้งหมด
-
-#### วิธี B: phpMyAdmin
+#### วิธี A: phpMyAdmin
 1. เปิด http://localhost/phpmyadmin
 2. คลิก **New** → ตั้งชื่อ `user_registration` → Collation: `utf8mb4_unicode_ci` → Create
 3. เลือก database → แท็บ **SQL** → วางเนื้อหาจาก `database/schema.sql` → Go
 
-#### วิธี C: MySQL CLI
+#### วิธี B: MySQL CLI
 ```bash
 mysql -u root -p < database/schema.sql
 ```
 
-### 5. ตั้งค่าการเชื่อมต่อ
-
-แก้ไข `config/database.php`:
-
-```php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');           // ใส่รหัสผ่านถ้ามี
-define('DB_NAME', 'user_registration');
-```
-
 ### 6. เปิดใช้งาน
 
-เปิดเบราว์เซอร์ที่:  
 ```
 http://localhost/user-registration-system/
 ```
+
+---
+
+## 🚀 การ Deploy บน AwardSpace (Free Hosting)
+
+### 1. สมัครและเตรียม AwardSpace
+
+1. สมัครบัญชีฟรีที่ https://www.awardspace.com
+2. เข้า Control Panel → **"Domain Manager"** → สร้าง Free Subdomain เช่น `yourname.atwebpages.com`
+3. เข้า **"MySQL Database"** → **"Create Database"** → จดค่าเหล่านี้ไว้:
+   - Database Host
+   - Database Name
+   - Database User
+   - Database Password
+
+### 2. สร้างตารางใน phpMyAdmin
+
+เข้า Control Panel → **"phpMyAdmin"** → เลือก database → แท็บ **"SQL"**  
+วางเนื้อหาจาก `database/schema.sql` (ลบ 2 บรรทัดนี้ออกก่อน เพราะ database มีแล้ว):
+
+```sql
+-- ลบสองบรรทัดนี้ออก
+CREATE DATABASE IF NOT EXISTS `user_registration` ...;
+USE `user_registration`;
+```
+
+### 3. Import ข้อมูลที่อยู่ไทย
+
+Export ข้อมูลจาก XAMPP ก่อน โดยเปิด phpMyAdmin Local → เลือก database `user_registration` → แท็บ **"Export"** → เลือก **"Custom"**:
+
+- เลือกเฉพาะ 3 ตาราง: `provinces`, `districts`, `subdistricts`
+- ส่วน **Object creation options** → ปิด `Add CREATE TABLE statement`
+- ส่วน **Structure/Data** → เลือก `data` อย่างเดียว
+- กด **"Go"** → ได้ 3 ไฟล์ `.sql`
+
+นำ 3 ไฟล์ไป Import ใน AwardSpace phpMyAdmin **ตามลำดับนี้เท่านั้น**:
+
+```
+1. provinces.sql    ← ก่อนสุด
+2. districts.sql    ← สอง
+3. subdistricts.sql ← สุดท้าย
+```
+
+> ⚠️ ต้อง import ที่ระดับ **Database** (คลิกที่ชื่อ database ทางซ้าย) ไม่ใช่ระดับ Table
+
+### 4. ตั้งค่า .env สำหรับ AwardSpace
+
+สร้างไฟล์ `.env` ใหม่ที่มีค่า AwardSpace:
+
+```env
+APP_ENV=production
+APP_URL=http://yourname.atwebpages.com
+DB_HOST=fdbXXXX.awardspace.net
+DB_USER=XXXXXXX_dbname
+DB_PASS=รหัสผ่านที่ตั้งไว้
+DB_NAME=XXXXXXX_dbname
+```
+
+> ดูค่า `DB_HOST` ได้จากหน้า Database Details ใน Control Panel
+
+### 5. Upload ไฟล์
+
+เข้า Control Panel → **"File Manager"** → เข้าโฟลเดอร์ชื่อ domain ของคุณ  
+อัปโหลดไฟล์ทั้งหมด **ยกเว้น**:
+
+```
+❌ scripts/raw_db.json   (ไฟล์ใหญ่ ไม่จำเป็น)
+❌ .git/                 (ไม่ต้องขึ้น server)
+❌ .gitignore
+❌ README.md
+```
+
+โครงสร้างที่ต้องอัปโหลด:
+
+```
+www/yourname.atwebpages.com/
+├── .env                ← ไฟล์ค่า AwardSpace (สร้างใหม่)
+├── index.php
+├── api/
+├── assets/
+├── config/
+├── database/
+├── repository/
+├── scripts/
+└── validation/
+```
+
+### 6. ทดสอบ
+
+เปิดเบราว์เซอร์ไปที่ subdomain ของคุณ ถ้าขึ้น error ให้แก้ `config/app.php` เปิด error ชั่วคราว:
+
+```php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+```
+
+ดู error แก้เสร็จแล้วปิดกลับ (`APP_ENV=production` จะปิดให้อัตโนมัติ)
 
 ---
 
@@ -177,6 +278,8 @@ http://localhost/user-registration-system/
 - [x] **Modal Dialog** — เพิ่ม/แก้ไขผู้ใช้โดยไม่ออกจากหน้า
 - [x] **รองรับ Mobile** — Responsive Design
 - [x] **Python Import Script** — นำเข้าข้อมูลที่อยู่อัตโนมัติ
+- [x] **Environment Config (.env)** — แยก config Local / Production ไม่ต้องแก้โค้ด
+- [x] **Deploy บน AwardSpace** — รองรับ Free Hosting
 
 ---
 
@@ -187,7 +290,8 @@ http://localhost/user-registration-system/
 | Frontend | HTML5, CSS3, Vanilla JavaScript (ES6+) |
 | Backend | PHP 8.x (PDO, OOP) |
 | Database | MySQL 8.x (InnoDB, utf8mb4) |
-| Server | Apache (XAMPP) |
+| Server (Local) | Apache (XAMPP) |
+| Server (Production) | AwardSpace Free Hosting |
 | Dataset | jquery.Thailand.js (earthchie) |
 | Script | Python 3.x + mysql-connector-python |
 
@@ -198,7 +302,8 @@ http://localhost/user-registration-system/
 - รหัสไปรษณีย์จะเติมอัตโนมัติเมื่อเลือกตำบล
 - อีเมลต้อง unique ในระบบ (ตรวจสอบทั้งฝั่ง server)
 - ข้อมูล location ไม่ได้ hardcode แต่ดึงจากฐานข้อมูลจริง
-- ปิด `display_errors` ใน `config/app.php` ก่อน deploy จริง
+- ไฟล์ `.env` ห้าม commit ขึ้น Git เด็ดขาด (อยู่ใน `.gitignore` แล้ว)
+- `APP_ENV=production` จะปิด `display_errors` อัตโนมัติ
 
 ---
 
@@ -208,3 +313,4 @@ http://localhost/user-registration-system/
 - **htmlspecialchars** — ป้องกัน XSS
 - **Server-side Validation** — ตรวจสอบทุก input
 - **Input Sanitization** — ล้างข้อมูลก่อนบันทึก
+- **.env file** — แยก credentials ออกจาก codebase

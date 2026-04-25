@@ -1,6 +1,9 @@
 # ─── Dataset ขนาดใหญ่ ────────────────────────────────────
 scripts/raw_db.json
 
+# ─── Environment config (ห้าม commit เด็ดขาด!) ──────────
+.env
+
 # ─── IDE / Editor ────────────────────────────────────────
 .idea/
 .vscode/

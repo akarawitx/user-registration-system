@@ -1,11 +1,21 @@
 <?php
 // config/database.php
-// ตั้งค่าเชื่อมต่อฐานข้อมูล MySQL
 
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');       // เปลี่ยนตาม XAMPP ของคุณ
-define('DB_PASS', '');           // ค่าเริ่มต้น XAMPP ไม่มีรหัสผ่าน
-define('DB_NAME', 'user_registration');
+// อ่านไฟล์ .env
+$envFile = __DIR__ . '/../.env';
+if (file_exists($envFile)) {
+    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (str_starts_with(trim($line), '#')) continue; // ข้าม comment
+        [$key, $value] = explode('=', $line, 2);
+        $_ENV[trim($key)] = trim($value);
+    }
+}
+
+define('DB_HOST',    $_ENV['DB_HOST']    ?? 'localhost');
+define('DB_USER',    $_ENV['DB_USER']    ?? 'root');
+define('DB_PASS',    $_ENV['DB_PASS']    ?? '');
+define('DB_NAME',    $_ENV['DB_NAME']    ?? 'user_registration');
 define('DB_CHARSET', 'utf8mb4');
 
 class Database {

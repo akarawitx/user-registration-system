@@ -4,7 +4,7 @@
 -- ใช้สำหรับ import ใน phpMyAdmin หรือ MySQL CLI
 -- ============================================================
 
--- สร้างฐานข้อมูล
+-- สร้างฐานข้อมูล (ทำคอมเม้นเมื่อเอาขึ้น awardspace)
 CREATE DATABASE IF NOT EXISTS `user_registration`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
